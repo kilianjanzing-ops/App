@@ -1,0 +1,48 @@
+# Prüft bei jeder Änderung automatisch die Statistik (Rechenbausteine, gespeicherte Ergebnisse,
+# Simulationen) und startet die App einmal im Browser. Ergebnis: grüner Haken oder rotes Kreuz
+# neben dem Commit, Details unter „Actions“ → „Tests“.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  statistik:
+    name: Statistik
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Rechenbausteine, gespeicherte Ergebnisse und Simulationen
+        run: node tests/run.js
+
+  app:
+    name: App im Browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Browser einrichten
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+
+      - name: App starten und durchklicken
+        run: node tests/smoke.js
