@@ -1,7 +1,8 @@
-const CACHE_NAME = 'kveldo-v54.1-einzeldatei';
+const CACHE_NAME = 'kveldo-v56';
 const FILES = [
   './',
   './index.html',
+  './datenschutz.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',

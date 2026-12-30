@@ -62,6 +62,21 @@
   html.dark input:focus-visible, html.dark textarea:focus-visible, html.dark select:focus-visible, html.dark button:focus-visible { outline-color: #9A92F2; }
   html.dark .ht-field:focus-within { box-shadow: inset 0 0 0 2px #9A92F2; }
 
+  .ht-legal { font-size: 14.5px; line-height: 1.55; overflow-wrap: anywhere; }
+  .ht-legal h2 { font-size: 17px; line-height: 1.3; margin: 24px 0 6px; }
+  .ht-legal p, .ht-legal ul { margin: 0 0 10px; }
+  .ht-legal ul { padding-left: 20px; }
+  .ht-legal li { margin-bottom: 4px; }
+  .ht-legal a { color: #5145E5; }
+  .ht-legal .meta { opacity: 0.75; }
+  .ht-legal .box { background: rgba(81, 69, 229, 0.08); border-radius: 18px; padding: 14px 16px; margin: 14px 0; }
+  .ht-legal .box > :last-child, .ht-legal > :last-child { margin-bottom: 0; }
+  .ht-legal .scroll { overflow-x: auto; }
+  .ht-legal table { width: 100%; border-collapse: collapse; font-size: 13.5px; overflow-wrap: normal; }
+  .ht-legal th, .ht-legal td { text-align: left; vertical-align: top; padding: 8px 8px 8px 0; border-bottom: 1px solid rgba(128, 128, 145, 0.3); }
+  html.dark .ht-legal a { color: #9A92F2; }
+  html.dark .ht-legal .box { background: rgba(154, 146, 242, 0.14); }
+
   @keyframes htFadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes htPopIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
   @keyframes htPulse { 0% { transform: scale(1); } 35% { transform: scale(1.06); } 100% { transform: scale(1); } }
@@ -1115,6 +1130,9 @@ const EN = {
   "Abgeschlossen": "Completed",
   " Wie wird ausgewertet?": " How is this evaluated?",
   "So rechnet die App": "How the app calculates",
+  "Datenschutz": "Privacy",
+  "Deine Einträge bleiben auf deinem Gerät": "Your entries stay on your device",
+  "Der Text ließ sich gerade nicht laden. Du findest ihn auch hier:": "The text could not be loaded right now. You can also find it here:",
   "Die App sucht in deinen Einträgen nach Mustern: Wie unterscheiden sich deine Werte an Tagen mit und ohne eine bestimmte Gewohnheit? Alles wird direkt auf deinem Gerät berechnet, deine Daten verlassen es nicht.": "The app looks for patterns in your entries: how do your values differ on days with and without a certain habit? Everything is calculated directly on your device; your data never leaves it.",
   "Welcher Tag zu welchem Wert gehört": "Which day belongs to which value",
   "Beim Check-in am Morgen trägst du zwei Tage ein: was gestern war und wie die letzte Nacht lief. Einschlafzeit, Schlaf, Ruhepuls und HRV werden mit den Gewohnheiten des Vortags verglichen – das Glas Wein am Abend zeigt sich in der Nacht danach. Stimmung, Stress und Schritte werden mit demselben Tag verglichen. Ob eine Wirkung auch an den folgenden Tagen anhält, zeigt der Wirkungsverlauf einer Erkenntnis. Beim Sport zählt dabei mit, wie intensiv die Vortage waren (Trainingslast).": "In the morning check-in you log two days: how yesterday was and how last night went. Sleep onset, sleep, resting HR and HRV are compared with the previous day’s habits – the glass of wine in the evening shows up in the night that follows. Mood, stress and steps are compared with the same day. Whether an effect lasts into the following days is shown by an insight’s effect over time. For exercise, how intense the previous days were counts as well (training load).",
@@ -4379,7 +4397,7 @@ function HealthTracker() {
     const onBack = (ev) => {
       if (tab === "today") return;
       ev.preventDefault();
-      setTab(tab === "history" || tab === "data" || tab === "info" || tab === "focus" ? "more" : "today");
+      setTab(tab === "history" || tab === "data" || tab === "info" || tab === "privacy" || tab === "focus" ? "more" : "today");
     };
     window.addEventListener("kveldo-back", onBack);
     return () => window.removeEventListener("kveldo-back", onBack);
@@ -4888,7 +4906,7 @@ function HealthTracker() {
       doseSources: withoutDoubleClock(allMetrics),
       entryCount: analysisSorted.length
     }
-  ), tab === "more" && React.createElement(MoreView, { onNavigate: setTab, entryCount: sortedEntries.length, activeChallengeCount, finishedChallengeCount, focusCount, reminder }), tab === "goals" && React.createElement(ChallengesView, { section: testSection || (!runningExperiments.length && !newExperimentResults.length && challengeViews.some((v) => !v.progress.finished || !v.ch.resultSeen && !v.ch.abortedDate) ? "challenges" : "experiments"), onSection: setTestSection, busyKeys: runningExperiments.map((x) => x.habitKey), experimentsSlot: React.createElement(ExperimentsSection, { key: testPreset ? testPreset.habitKey + testPreset.metricKey : "leer", preset: testPreset, onPresetDone: () => setTestPreset(null), experiments, ideas: experimentSuggestions, habits: experimentHabits, metrics: autoDiscoverMetrics, allHabits, allMetrics, entries: analysisEntries, sortedEntries: analysisSorted, onStart: startExperiment, onAbort: abortExperiment, onRemove: removeExperiment, onSeen: markExperimentSeen }), views: challengeViews, suggestions: challengeSuggestions, entries, analysisEntries, sortedEntries: analysisSorted, allHabits, allMetrics, hiddenKeys: allHiddenKeys, onStart: startChallenge, onAbort: abortChallenge, onRemove: removeChallenge, onSeen: markChallengeSeen, onOpenInfo: () => setTab("info") }), tab === "info" && React.createElement(InfoView, { onBack: () => setTab("more") }), tab === "focus" && React.createElement(FocusSettingsView, { customHabits, hiddenHabits, hiddenMetrics, onToggleHiddenHabit: toggleHiddenHabit, onToggleHiddenMetric: toggleHiddenMetric, addCustomHabit, reminder, onSetReminder: updateReminder, onBack: () => setTab("more") }), tab === "data" && React.createElement(DataView, { importUndoDate: (readStored(BEFORE_IMPORT_KEY).value || {}).date, onUndoImport: undoImport, entries, customHabits, customMetrics, goals, onImport: handleImportData, onExportNow: handleExportNow, onBack: () => setTab("more") })), React.createElement("nav", { style: { position: "fixed", bottom: 0, left: 0, right: 0, background: COLORS.nav, backdropFilter: "blur(18px)", WebkitBackdropFilter: "blur(18px)", boxShadow: "0 -1px 0 rgba(25,26,35,0.06)", paddingBottom: "var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))", zIndex: 50 } }, React.createElement("div", { style: { maxWidth: 480, margin: "0 auto", display: "flex", justifyContent: "space-around", padding: "0 8px" } }, React.createElement(TabButton, { iconName: "calendar", label: T("Heute"), active: tab === "today", onClick: () => setTab("today") }), React.createElement(TabButton, { iconName: "trendingUp", label: "Trends", active: tab === "trends", onClick: () => setTab("trends") }), React.createElement(TabButton, { iconName: "grid", label: T("Kennzahlen"), active: tab === "metrics", onClick: () => setTab("metrics") }), React.createElement(TabButton, { iconName: "target", label: T("Testen"), active: tab === "goals", onClick: () => openTest(null) }), React.createElement(TabButton, { iconName: "moreHoriz", label: T("Mehr"), active: tab === "more" || tab === "history" || tab === "data" || tab === "info" || tab === "focus", onClick: () => setTab("more") }))));
+  ), tab === "more" && React.createElement(MoreView, { onNavigate: setTab, entryCount: sortedEntries.length, activeChallengeCount, finishedChallengeCount, focusCount, reminder }), tab === "goals" && React.createElement(ChallengesView, { section: testSection || (!runningExperiments.length && !newExperimentResults.length && challengeViews.some((v) => !v.progress.finished || !v.ch.resultSeen && !v.ch.abortedDate) ? "challenges" : "experiments"), onSection: setTestSection, busyKeys: runningExperiments.map((x) => x.habitKey), experimentsSlot: React.createElement(ExperimentsSection, { key: testPreset ? testPreset.habitKey + testPreset.metricKey : "leer", preset: testPreset, onPresetDone: () => setTestPreset(null), experiments, ideas: experimentSuggestions, habits: experimentHabits, metrics: autoDiscoverMetrics, allHabits, allMetrics, entries: analysisEntries, sortedEntries: analysisSorted, onStart: startExperiment, onAbort: abortExperiment, onRemove: removeExperiment, onSeen: markExperimentSeen }), views: challengeViews, suggestions: challengeSuggestions, entries, analysisEntries, sortedEntries: analysisSorted, allHabits, allMetrics, hiddenKeys: allHiddenKeys, onStart: startChallenge, onAbort: abortChallenge, onRemove: removeChallenge, onSeen: markChallengeSeen, onOpenInfo: () => setTab("info") }), tab === "info" && React.createElement(InfoView, { onBack: () => setTab("more") }), tab === "privacy" && React.createElement(PrivacyView, { onBack: () => setTab("more") }), tab === "focus" && React.createElement(FocusSettingsView, { customHabits, hiddenHabits, hiddenMetrics, onToggleHiddenHabit: toggleHiddenHabit, onToggleHiddenMetric: toggleHiddenMetric, addCustomHabit, reminder, onSetReminder: updateReminder, onBack: () => setTab("more") }), tab === "data" && React.createElement(DataView, { importUndoDate: (readStored(BEFORE_IMPORT_KEY).value || {}).date, onUndoImport: undoImport, entries, customHabits, customMetrics, goals, onImport: handleImportData, onExportNow: handleExportNow, onBack: () => setTab("more") })), React.createElement("nav", { style: { position: "fixed", bottom: 0, left: 0, right: 0, background: COLORS.nav, backdropFilter: "blur(18px)", WebkitBackdropFilter: "blur(18px)", boxShadow: "0 -1px 0 rgba(25,26,35,0.06)", paddingBottom: "var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))", zIndex: 50 } }, React.createElement("div", { style: { maxWidth: 480, margin: "0 auto", display: "flex", justifyContent: "space-around", padding: "0 8px" } }, React.createElement(TabButton, { iconName: "calendar", label: T("Heute"), active: tab === "today", onClick: () => setTab("today") }), React.createElement(TabButton, { iconName: "trendingUp", label: "Trends", active: tab === "trends", onClick: () => setTab("trends") }), React.createElement(TabButton, { iconName: "grid", label: T("Kennzahlen"), active: tab === "metrics", onClick: () => setTab("metrics") }), React.createElement(TabButton, { iconName: "target", label: T("Testen"), active: tab === "goals", onClick: () => openTest(null) }), React.createElement(TabButton, { iconName: "moreHoriz", label: T("Mehr"), active: tab === "more" || tab === "history" || tab === "data" || tab === "info" || tab === "privacy" || tab === "focus", onClick: () => setTab("more") }))));
 }
 function TabButton({ iconName, label, active, onClick }) {
   return React.createElement("button", { onClick, "aria-current": active ? "page" : void 0, style: { background: "none", border: "none", flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 4, padding: "12px 0 14px", color: active ? COLORS.ink : COLORS.muted } }, React.createElement("div", { style: { width: 60, height: 32, borderRadius: 999, display: "flex", alignItems: "center", justifyContent: "center", background: active ? COLORS.dusk + "24" : "transparent", color: active ? COLORS.dusk : COLORS.muted, transition: "background-color .2s" } }, React.createElement(Icon, { name: iconName, size: 24 })), React.createElement("span", { style: { fontSize: 12, fontWeight: active ? 750 : 550, letterSpacing: "0.01em" } }, label));
@@ -5740,10 +5758,43 @@ function FocusSettingsView({ customHabits, hiddenHabits, hiddenMetrics, onToggle
 function NewFeatureCard({ onOpen, onDismiss }) {
   return React.createElement(Card, { tint: tint(COLORS.dusk, 0.9), style: { padding: "14px 10px 14px 14px" } }, React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 12 } }, React.createElement(IconBadge, { iconName: "target", color: COLORS.dusk, size: 40, solid: true }), React.createElement("button", { onClick: onOpen, style: { flex: 1, minWidth: 0, textAlign: "left", background: "none", border: "none", padding: 0 } }, React.createElement("div", { style: { fontSize: 15.5, fontWeight: 650, color: COLORS.ink } }, T("Neu: Fokus & Erinnerung")), React.createElement("div", { style: { fontSize: 13.5, color: COLORS.muted, marginTop: 2, lineHeight: 1.35 } }, T("Leg fest, worauf du achten willst, und lass dich erinnern."))), React.createElement(RemoveButton, { onClick: onDismiss, label: T("Hinweis ausblenden") })));
 }
-const APP_VERSION = "54.1";
+// Zeigt den Abschnitt der gewählten Sprache aus datenschutz.html – dieselbe Datei ist die öffentliche Webseite.
+const PRIVACY_FILE = "datenschutz.html";
+const PRIVACY_URL = "https://kilianjanzing-ops.github.io/App/datenschutz.html";
+function PrivacyView({ onBack }) {
+  const [text, setText] = useState(null);
+  useEffect(() => {
+    let active = true;
+    fetch(PRIVACY_FILE).then((r) => {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    }).then((html) => {
+      const section = new DOMParser().parseFromString(html, "text/html").getElementById(LANG);
+      if (!section) throw new Error("Abschnitt fehlt");
+      section.querySelectorAll("h1").forEach((n) => n.remove());
+      section.querySelectorAll('a[href^="#"]').forEach((a) => {
+        const before = a.previousSibling;
+        if (before && before.nodeType === 3) before.textContent = before.textContent.replace(/\s*·\s*$/, "");
+        a.remove();
+      });
+      section.querySelectorAll("a").forEach((a) => {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      });
+      if (active) setText(section.innerHTML);
+    }).catch(() => {
+      if (active) setText(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+  return React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 12 } }, React.createElement(BackHeader, { title: T("Datenschutz"), onBack }), React.createElement(Card, { style: { padding: "18px" } }, text ? React.createElement("div", { className: "ht-legal", dangerouslySetInnerHTML: { __html: text } }) : React.createElement("p", { style: { ...INFO_P, marginBottom: 0 } }, text === null ? T("Einen Moment …") : React.createElement(React.Fragment, null, T("Der Text ließ sich gerade nicht laden. Du findest ihn auch hier:"), " ", React.createElement("a", { href: PRIVACY_URL, target: "_blank", rel: "noopener noreferrer", style: { color: COLORS.dusk, overflowWrap: "anywhere" } }, PRIVACY_URL)))));
+}
+const APP_VERSION = "56";
 function MoreView({ onNavigate, entryCount, activeChallengeCount, finishedChallengeCount, focusCount, reminder }) {
   const focusSub = T("{0} {1} im Fokus · Erinnerung {2}", focusCount, focusCount === 1 ? T("Gewohnheit") : T("Gewohnheiten"), reminder && reminder.enabled ? reminder.time + T(" Uhr") : T("aus"));
-  return React.createElement(React.Fragment, null, React.createElement("div", { className: "ht-group" }, React.createElement(MoreMenuRow, { iconName: "target", color: COLORS.dusk, label: T("Fokus & Erinnerung"), sub: focusSub, onClick: () => onNavigate("focus") }), React.createElement(MoreMenuRow, { iconName: "history", color: COLORS.plum, label: T("Verlauf"), sub: T("{0} protokollierte {1}", entryCount, entryCount === 1 ? T("Tag") : T("Tage")), onClick: () => onNavigate("history") }), React.createElement(MoreMenuRow, { iconName: "database", color: COLORS.custom, label: T("Daten"), sub: T("Sichern, wiederherstellen, exportieren"), onClick: () => onNavigate("data") }), React.createElement(MoreMenuRow, { iconName: "lightbulb", color: COLORS.sage, label: T("So rechnet die App"), sub: T("Wie Muster gefunden und geprüft werden"), onClick: () => onNavigate("info") })), React.createElement(LanguageCard, null), React.createElement(ThemeCard, null), React.createElement("p", { style: { fontSize: 12.5, color: COLORS.muted, textAlign: "center", margin: "18px 0 0" } }, T("Kveldo · Version "), APP_VERSION));
+  return React.createElement(React.Fragment, null, React.createElement("div", { className: "ht-group" }, React.createElement(MoreMenuRow, { iconName: "target", color: COLORS.dusk, label: T("Fokus & Erinnerung"), sub: focusSub, onClick: () => onNavigate("focus") }), React.createElement(MoreMenuRow, { iconName: "history", color: COLORS.plum, label: T("Verlauf"), sub: T("{0} protokollierte {1}", entryCount, entryCount === 1 ? T("Tag") : T("Tage")), onClick: () => onNavigate("history") }), React.createElement(MoreMenuRow, { iconName: "database", color: COLORS.custom, label: T("Daten"), sub: T("Sichern, wiederherstellen, exportieren"), onClick: () => onNavigate("data") }), React.createElement(MoreMenuRow, { iconName: "lightbulb", color: COLORS.sage, label: T("So rechnet die App"), sub: T("Wie Muster gefunden und geprüft werden"), onClick: () => onNavigate("info") }), React.createElement(MoreMenuRow, { iconName: "visibilityOff", color: COLORS.rose, label: T("Datenschutz"), sub: T("Deine Einträge bleiben auf deinem Gerät"), onClick: () => onNavigate("privacy") })), React.createElement(LanguageCard, null), React.createElement(ThemeCard, null), React.createElement("p", { style: { fontSize: 12.5, color: COLORS.muted, textAlign: "center", margin: "18px 0 0" } }, T("Kveldo · Version "), APP_VERSION));
 }
 
 function DataView({ importUndoDate, onUndoImport, entries, customHabits, customMetrics, goals, onImport, onExportNow, onBack }) {

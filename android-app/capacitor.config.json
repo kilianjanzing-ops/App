@@ -1,0 +1,17 @@
+{
+  "appId": "com.kilianjanzing.kveldo",
+  "appName": "Kveldo",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#F1F1F6"
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "LIGHT"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_kveldo",
+      "iconColor": "#5145E5"
+    }
+  }
+}

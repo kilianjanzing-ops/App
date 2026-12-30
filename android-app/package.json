@@ -1,0 +1,23 @@
+{
+  "name": "kveldo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kveldo als Android-App: verpackt die Web-App aus dem Hauptordner mit Capacitor",
+  "scripts": {
+    "android": "node scripts/setup-android.js",
+    "icon-quellen": "python3 scripts/make-icon-sources.py"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.5.2",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.5.2",
+    "@capacitor/filesystem": "8.1.4",
+    "@capacitor/local-notifications": "8.3.1",
+    "@capacitor/preferences": "8.0.1",
+    "@capacitor/share": "8.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "3.0.5",
+    "@capacitor/cli": "8.5.2"
+  }
+}

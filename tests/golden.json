@@ -1,0 +1,225 @@
+{
+ "hinweis": "Automatisch erzeugt mit node tests/run.js --golden-neu",
+ "version": "55",
+ "infoSeite": "9d4e6834be21",
+ "daten": {
+  "realistisch-114-tage": {
+   "geprueft": 56,
+   "erkenntnisse": [
+    {
+     "paar": "alcohol → restingHR",
+     "p": 0.0000103,
+     "wirkung": 2.405,
+     "n": [
+      23,
+      90
+     ],
+     "kovariaten": 6,
+     "wochentag": true,
+     "rho": 0.3327,
+     "menge": {
+      "steigung": 0.5244,
+      "p": 0.08519,
+      "gesichert": false
+     },
+     "verlauf": {
+      "tage": 2,
+      "p": 0.92,
+      "gesichert": false,
+      "training": false,
+      "schritte": [
+       2.547,
+       0.1578,
+       0.2236
+      ]
+     },
+     "zeitpunkt": null,
+     "satz": "Dein Ruhepuls ist im Durchschnitt 2,4 bpm höher bei Alkohol am Vortag.",
+     "hinweise": [],
+     "details": "sehr starkes Signal · p<0,001 · Ø 52,0 bpm vs. 49,6 bpm · n=23/90 · bereinigt um Wochentag, Langzeitverlauf und 6 andere Gewohnheiten · Menge berücksichtigt · Ähnlichkeit aufeinanderfolgender Tage berücksichtigt · ausgewählt aus 56 geprüften Kombinationen · gut belegter Zusammenhang, daher etwas stärker gewichtet · Gegenprobe mit ähnlichen Tagen (Matched Pairs): 2,6 bpm höher · p≈0,003 · n=22 Paare"
+    },
+    {
+     "paar": "alcohol → hrv",
+     "p": 0.0003695,
+     "wirkung": -1.713,
+     "n": [
+      23,
+      90
+     ],
+     "kovariaten": 6,
+     "wochentag": true,
+     "rho": 0.1227,
+     "menge": {
+      "steigung": -0.4373,
+      "p": 0.1197,
+      "gesichert": false
+     },
+     "verlauf": {
+      "tage": 2,
+      "p": 0.6174,
+      "gesichert": false,
+      "training": false,
+      "schritte": [
+       -1.494,
+       0.4582,
+       -0.09465
+      ]
+     },
+     "zeitpunkt": null,
+     "satz": "Deine HRV ist im Durchschnitt 1,7 ms niedriger bei Alkohol am Vortag.",
+     "hinweise": [],
+     "details": "sehr starkes Signal · p<0,001 · Ø 47,9 ms vs. 49,7 ms · n=23/90 · bereinigt um Wochentag, Langzeitverlauf und 6 andere Gewohnheiten · Menge berücksichtigt · Ähnlichkeit aufeinanderfolgender Tage berücksichtigt · ausgewählt aus 56 geprüften Kombinationen · gut belegter Zusammenhang, daher etwas stärker gewichtet · Gegenprobe mit ähnlichen Tagen (Matched Pairs): 1,7 ms niedriger · p≈0,003 · n=22 Paare"
+    }
+   ],
+   "knappDran": [
+    "caffeine → sleepHours: noch ~13",
+    "c_lateMeal → sleepScore: noch ~41",
+    "c_outdoors → hrv: noch ~75"
+   ],
+   "challenge": {
+    "titel": "14 Tage ohne Alkohol",
+    "ergebnisse": [
+     "stress: trend p=0.07083",
+     "sleepHours: none p=0.206",
+     "sleepScore: none p=0.283",
+     "mood: none p=0.7356",
+     "restingHR: none p=0.7764",
+     "hrv: none p=0.851",
+     "steps: none p=0.392"
+    ],
+    "einhaltung": {
+     "yes": 6,
+     "known": 14
+    }
+   }
+  },
+  "verlauf-zeitpunkt-160-tage-mit-luecken": {
+   "geprueft": 64,
+   "erkenntnisse": [
+    {
+     "paar": "exercise → hrv",
+     "p": 0.000006517,
+     "wirkung": -1.617,
+     "n": [
+      62,
+      80
+     ],
+     "kovariaten": 7,
+     "wochentag": true,
+     "rho": 0.1569,
+     "menge": {
+      "steigung": -0.4046,
+      "p": 0.0374,
+      "gesichert": true
+     },
+     "verlauf": {
+      "tage": 2,
+      "p": 0.003688,
+      "gesichert": true,
+      "training": true,
+      "schritte": [
+       -1.323,
+       -1.007,
+       -0.4277
+      ]
+     },
+     "zeitpunkt": {
+      "p": 0.8273,
+      "gesichert": false,
+      "wirkung": [
+       "morning -1.514",
+       "midday -1.936",
+       "evening -1.573"
+      ]
+     },
+     "satz": "Deine HRV ist im Durchschnitt 1,6 ms niedriger bei Sport am Vortag.",
+     "hinweise": [
+      "Je mehr, desto stärker",
+      "Trainingslast wirkt nach"
+     ],
+     "details": "sehr starkes Signal · p<0,001 · Ø 47,8 ms vs. 49,4 ms · n=62/80 · bereinigt um Wochentag, Langzeitverlauf und 7 andere Gewohnheiten · Intensität berücksichtigt · Ähnlichkeit aufeinanderfolgender Tage berücksichtigt · ausgewählt aus 64 geprüften Kombinationen · gut belegter Zusammenhang, daher etwas stärker gewichtet · Gegenprobe mit ähnlichen Tagen (Matched Pairs): 1,6 ms niedriger · p≈0,000 · n=56 Paare"
+    },
+    {
+     "paar": "alcohol → restingHR",
+     "p": 0.002652,
+     "wirkung": 1.765,
+     "n": [
+      24,
+      118
+     ],
+     "kovariaten": 7,
+     "wochentag": true,
+     "rho": 0.4156,
+     "menge": {
+      "steigung": 0.261,
+      "p": 0.4691,
+      "gesichert": false
+     },
+     "verlauf": {
+      "tage": 2,
+      "p": 0.01368,
+      "gesichert": true,
+      "training": false,
+      "schritte": [
+       2.319,
+       1.031,
+       1.561
+      ]
+     },
+     "zeitpunkt": null,
+     "satz": "Dein Ruhepuls ist im Durchschnitt 1,8 bpm höher bei Alkohol am Vortag.",
+     "hinweise": [
+      "Wirkt länger nach"
+     ],
+     "details": "sehr starkes Signal · p≈0,003 · Ø 51,8 bpm vs. 50,1 bpm · n=24/118 · bereinigt um Wochentag, Langzeitverlauf und 7 andere Gewohnheiten · Menge berücksichtigt · Ähnlichkeit aufeinanderfolgender Tage berücksichtigt · ausgewählt aus 64 geprüften Kombinationen · gut belegter Zusammenhang, daher etwas stärker gewichtet · Gegenprobe mit ähnlichen Tagen (Matched Pairs): 2,1 bpm höher · p≈0,010 · n=24 Paare"
+    }
+   ],
+   "knappDran": [
+    "screenBeforeBed → hrv: noch ~43",
+    "exercise → mood: noch ~96",
+    "caffeine → sleepHours: noch ~110"
+   ],
+   "challenge": {
+    "titel": "14 Tage ohne Alkohol",
+    "ergebnisse": [
+     "hrv: trend p=0.09187",
+     "sleepScore: none p=0.2229",
+     "restingHR: none p=0.6904",
+     "mood: none p=0.9046",
+     "stress: none p=0.9068",
+     "sleepHours: none p=0.9526",
+     "steps: none p=0.1168"
+    ],
+    "einhaltung": {
+     "yes": 2,
+     "known": 12
+    }
+   }
+  },
+  "wenig-daten-40-tage": {
+   "geprueft": 24,
+   "erkenntnisse": [],
+   "knappDran": [
+    "alcohol → sleepScore: noch ~65",
+    "exercise → steps: noch ~74",
+    "exercise → stress: noch ~100"
+   ],
+   "challenge": {
+    "titel": "14 Tage ohne Alkohol",
+    "ergebnisse": [
+     "stress: none p=0.2265",
+     "sleepScore: none p=0.5108",
+     "restingHR: none p=0.6192",
+     "mood: none p=0.7857",
+     "sleepHours: none p=0.8289",
+     "hrv: none p=0.8334",
+     "steps: none p=0.364"
+    ],
+    "einhaltung": {
+     "yes": 4,
+     "known": 14
+    }
+   }
+  }
+ }
+}
