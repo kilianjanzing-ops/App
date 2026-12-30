@@ -1,0 +1,135 @@
+# Baut bei jeder Änderung an der Web-App automatisch die Android-App
+# und stellt sie unter „Releases“ → „Testversion“ zum Herunterladen bereit.
+name: Android-App bauen
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'datenschutz.html'
+      - 'manifest.json'
+      - 'icon-*.png'
+      - 'fonts/**'
+      - 'vendor/**'
+      - 'android-app/**'
+      - 'tests/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # nötig, um die Testversion unter „Releases“ zu veröffentlichen
+
+concurrency:
+  group: android-build
+  cancel-in-progress: true
+
+jobs:
+  # Schnelle Prüfung der Statistik und der Dateien – ohne grünes Ergebnis wird keine App gebaut.
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Schnelle Tests
+        run: node tests/run.js --schnell
+
+  build:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: android-app
+    env:
+      VERSION_CODE: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: android-app/package-lock.json
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Android-Projekt erzeugen
+        run: npm run android
+
+      - name: Upload-Schlüssel bereitlegen
+        id: key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
+            printf '%s' "$KEYSTORE_BASE64" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/upload.p12"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning title=Kein Upload-Schlüssel::Die Secrets ANDROID_KEYSTORE_BASE64 und ANDROID_KEYSTORE_PASSWORD fehlen. Es entsteht nur eine Debug-Version mit wechselndem Schlüssel – spätere Versionen lassen sich dann nicht darüber installieren."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: App bauen (signiert)
+        if: steps.key.outputs.signed == 'true'
+        working-directory: android-app/android
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/upload.p12
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: upload
+        run: |
+          ./gradlew --no-daemon assembleRelease bundleRelease
+          mkdir -p ../out
+          cp app/build/outputs/apk/release/app-release.apk ../out/kveldo.apk
+          cp app/build/outputs/bundle/release/app-release.aab ../out/kveldo.aab
+
+      - name: App bauen (Debug, ohne Schlüssel)
+        if: steps.key.outputs.signed != 'true'
+        working-directory: android-app/android
+        run: |
+          ./gradlew --no-daemon assembleDebug
+          mkdir -p ../out
+          cp app/build/outputs/apk/debug/app-debug.apk ../out/kveldo.apk
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: kveldo-build-${{ github.run_number }}
+          path: android-app/out/
+          if-no-files-found: error
+
+      - name: Als Testversion veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SIGNED: ${{ steps.key.outputs.signed }}
+        run: |
+          if [ "$SIGNED" = "true" ]; then
+            SIGNATUR="Signiert mit dem Upload-Schlüssel – lässt sich über ältere Testversionen installieren, die Daten bleiben erhalten."
+          else
+            SIGNATUR="⚠️ Debug-Version ohne festen Schlüssel – vor dem Installieren die alte Version deinstallieren (vorher Backup exportieren!)."
+          fi
+          cat > "$RUNNER_TEMP/notes.md" <<EOF
+          Automatisch gebaut aus Commit ${GITHUB_SHA::7} (Build ${VERSION_CODE}).
+
+          **Installieren:** Auf dem Handy \`kveldo.apk\` antippen und herunterladen, dann öffnen. Beim ersten Mal fragt Android, ob der Browser Apps installieren darf – einmal erlauben.
+
+          ${SIGNATUR}
+
+          \`kveldo.aab\` ist das Paket für die Play Console (nur bei signierten Builds).
+          EOF
+          gh release delete test-build --cleanup-tag --yes || true
+          git push origin --delete refs/tags/test-build 2>/dev/null || true
+          gh release create test-build out/* --prerelease --target "$GITHUB_SHA" \
+            --title "Testversion (Build ${VERSION_CODE})" --notes-file "$RUNNER_TEMP/notes.md"
