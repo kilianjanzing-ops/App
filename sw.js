@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kveldo-v56';
+const CACHE_NAME = 'kveldo-v57';
 const FILES = [
   './',
   './index.html',

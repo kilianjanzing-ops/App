@@ -5760,7 +5760,7 @@ function NewFeatureCard({ onOpen, onDismiss }) {
 }
 // Zeigt den Abschnitt der gewählten Sprache aus datenschutz.html – dieselbe Datei ist die öffentliche Webseite.
 const PRIVACY_FILE = "datenschutz.html";
-const PRIVACY_URL = "https://kilianjanzing-ops.github.io/App/datenschutz.html";
+const PRIVACY_URL = "https://kilianjanzing-ops.github.io/kveldo/datenschutz.html";
 function PrivacyView({ onBack }) {
   const [text, setText] = useState(null);
   useEffect(() => {
@@ -5791,7 +5791,7 @@ function PrivacyView({ onBack }) {
   }, []);
   return React.createElement("div", { style: { display: "flex", flexDirection: "column", gap: 12 } }, React.createElement(BackHeader, { title: T("Datenschutz"), onBack }), React.createElement(Card, { style: { padding: "18px" } }, text ? React.createElement("div", { className: "ht-legal", dangerouslySetInnerHTML: { __html: text } }) : React.createElement("p", { style: { ...INFO_P, marginBottom: 0 } }, text === null ? T("Einen Moment …") : React.createElement(React.Fragment, null, T("Der Text ließ sich gerade nicht laden. Du findest ihn auch hier:"), " ", React.createElement("a", { href: PRIVACY_URL, target: "_blank", rel: "noopener noreferrer", style: { color: COLORS.dusk, overflowWrap: "anywhere" } }, PRIVACY_URL)))));
 }
-const APP_VERSION = "56";
+const APP_VERSION = "57";
 function MoreView({ onNavigate, entryCount, activeChallengeCount, finishedChallengeCount, focusCount, reminder }) {
   const focusSub = T("{0} {1} im Fokus · Erinnerung {2}", focusCount, focusCount === 1 ? T("Gewohnheit") : T("Gewohnheiten"), reminder && reminder.enabled ? reminder.time + T(" Uhr") : T("aus"));
   return React.createElement(React.Fragment, null, React.createElement("div", { className: "ht-group" }, React.createElement(MoreMenuRow, { iconName: "target", color: COLORS.dusk, label: T("Fokus & Erinnerung"), sub: focusSub, onClick: () => onNavigate("focus") }), React.createElement(MoreMenuRow, { iconName: "history", color: COLORS.plum, label: T("Verlauf"), sub: T("{0} protokollierte {1}", entryCount, entryCount === 1 ? T("Tag") : T("Tage")), onClick: () => onNavigate("history") }), React.createElement(MoreMenuRow, { iconName: "database", color: COLORS.custom, label: T("Daten"), sub: T("Sichern, wiederherstellen, exportieren"), onClick: () => onNavigate("data") }), React.createElement(MoreMenuRow, { iconName: "lightbulb", color: COLORS.sage, label: T("So rechnet die App"), sub: T("Wie Muster gefunden und geprüft werden"), onClick: () => onNavigate("info") }), React.createElement(MoreMenuRow, { iconName: "visibilityOff", color: COLORS.rose, label: T("Datenschutz"), sub: T("Deine Einträge bleiben auf deinem Gerät"), onClick: () => onNavigate("privacy") })), React.createElement(LanguageCard, null), React.createElement(ThemeCard, null), React.createElement("p", { style: { fontSize: 12.5, color: COLORS.muted, textAlign: "center", margin: "18px 0 0" } }, T("Kveldo · Version "), APP_VERSION));
